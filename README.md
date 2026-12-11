@@ -32,9 +32,9 @@ The investigation is organized around the following supporting questions:
 
 The hardware connectivity is represented as an undirected graph:
 
-[
+$$
 G=(V,E)
-]
+$$
 
 where:
 
@@ -47,15 +47,15 @@ A SWAP operation is permitted only between adjacent vertices.
 
 A configuration represents the placement of logical qubits across physical locations.
 
-For (n) logical qubits, configurations can be represented using permutations in the symmetric group:
+For $$n$$ logical qubits, configurations can be represented using permutations in the symmetric group:
 
-[
+$$
 \pi \in S_n
-]
+$$
 
-where (S_n) contains all possible permutations of (n) elements.
+where $$S_n$$ contains all possible permutations of $$n$$ elements.
 
-The configuration state space therefore contains (n!) possible arrangements.
+The configuration state space therefore contains $$n!$$ possible arrangements.
 
 ### 3.3 SWAP Transitions
 
@@ -65,11 +65,11 @@ Each legal SWAP corresponds to a transition between two configuration states.
 
 The routing objective is to find a sequence of legal SWAP operations that transforms an initial configuration into a target configuration while minimizing the number of operations:
 
-[
+$$
 C^*=\min_{\mathcal{P}}|\mathcal{P}|
-]
+$$
 
-where (\mathcal{P}) is a valid sequence of SWAP operations.
+where $$\mathcal{P}$$ is a valid sequence of SWAP operations.
 
 ## 4. Methodology
 
@@ -120,21 +120,21 @@ Two graph-based lower bounds are investigated.
 
 The maximum-distance lower bound:
 
-[
+$$
 L_{\max}=
 \max_q d_G(p(q),t(q))
-]
+$$
 
 The sum-of-distances lower bound:
 
-[
+$$
 L_{\mathrm{sum}}=
 \left\lceil
 \frac{\sum_q d_G(p(q),t(q))}{2}
 \right\rceil
-]
+$$
 
-Here, (p(q)) and (t(q)) denote the initial and target physical positions of logical qubit (q), respectively.
+Here, $$p(q)$$ and $$t(q)$$ denote the initial and target physical positions of logical qubit $$(q)$$, respectively.
 
 The maximum-distance bound considers the largest individual displacement, while the sum-of-distances bound accounts for the total displacement of all logical qubits.
 
@@ -154,12 +154,12 @@ Heuristic routing costs are compared with exact BFS solutions to examine success
 
 The study also investigates a bounded-distance evaluation function:
 
-[
+$$
 B_k(s,t)=
 \min_{s'\in N_{\leq k}(s)}D(s',t)
-]
+$$
 
-where (N_{\leq k}(s)) denotes states reachable from state (s) within at most (k) SWAP operations, and (D) is the total token-distance function.
+where $$N_{\leq k}(s)$$ denotes states reachable from state $$(s)$$ within at most $$k$$ SWAP operations, and $$D$$ is the total token-distance function.
 
 This function evaluates the best total token-distance achievable within a bounded search depth. It is not an exact estimate of the remaining minimum SWAP cost.
 
@@ -209,7 +209,7 @@ These results demonstrate that allowing non-increasing distance transitions can 
 The two-step lookahead heuristic achieved the following results:
 
 Topology| Successful instances| Optimal instances
-P4| 24/24| 24/24
+P4| 24/24  | 24/24
 P5| 120/120| 118/120
 C5| 120/120| 120/120
 
