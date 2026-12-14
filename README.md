@@ -176,13 +176,14 @@ The analysis examines:
 
 The experiments investigate small path and cycle hardware topologies:
 
-Topology| Vertices| Edges
-P4| 4| 3
-C4| 4| 4
-P5| 5| 4
-C5| 5| 5
-P6| 6| 5
-C6| 6| 6
+| Topology | Vertices | Edges |
+|:---------|---------:|------:|
+|P4       |4     |3      |
+|C4       |4     |4      |
+|P5       |5     |4      |
+|C5       |5     |5      |
+|P6       |6     |5      |
+|C6       |6     |6      |
 
 Exact BFS is used for the small routing instances, while bounded-distance evaluation is tested across multiple search depths.
 
@@ -208,10 +209,12 @@ These results demonstrate that allowing non-increasing distance transitions can 
 
 The two-step lookahead heuristic achieved the following results:
 
-Topology| Successful instances| Optimal instances
-P4| 24/24  | 24/24
-P5| 120/120| 118/120
-C5| 120/120| 120/120
+| Topology | Successful Instances | Optimal Instances |
+|:---------|---------------------:|------------------:|
+| P4       | 24/24                | 24/24             |
+| P5       | 120/120              | 118/120           |
+| C5       | 120/120              | 120/120           |
+
 
 These results demonstrate that bounded lookahead can improve routing decisions in the evaluated instances.
 
@@ -251,6 +254,9 @@ The observed relationships between these metrics and candidate-cost heterogeneit
 
 ## 7. Repository Structure
 
+The repository is organized into five progressively structured research notebooks.
+
+```text
 quantum-computer-architecture-research/
 │
 ├── README.md
@@ -261,15 +267,18 @@ quantum-computer-architecture-research/
     ├── 03_state_space_graph.ipynb
     ├── 04_exact_bfs_solver.ipynb
     └── 05_graph_based_lower_bounds.ipynb
+```
 
 The notebooks are organized progressively:
 
-Notebook| Main Topic
-01| Permutations and Symmetric Group
-02| Graph Theory
-03| State-Space Graph
-04| Exact BFS Solver
-05| Graph-Based Lower Bounds and Heuristic Evaluation
+| Notebook | Main Topic |
+|:---------|:-----------|
+| 01 | Permutations and Symmetric Group |
+| 02 | Graph Theory |
+| 03 | State-Space Graph |
+| 04 | Exact BFS Solver |
+| 05 | Graph-Based Lower Bounds and Heuristic Evaluation |
+
 
 ## 8. Limitations
 
