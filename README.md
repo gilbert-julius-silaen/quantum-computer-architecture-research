@@ -47,15 +47,15 @@ A SWAP operation is permitted only between adjacent vertices.
 
 A configuration represents the placement of logical qubits across physical locations.
 
-For $(n)$ logical qubits, configurations can be represented using permutations in the symmetric group:
+For $n$ logical qubits, configurations can be represented using permutations in the symmetric group:
 
 $$
 \pi \in S_n
 $$
 
-where $$S_n$$ contains all possible permutations of $(n)$ elements.
+where $$S_n$$ contains all possible permutations of $n$ elements.
 
-The configuration state space therefore contains $(n!)$ possible arrangements.
+The configuration state space therefore contains $n!$ possible arrangements.
 
 ### 3.3 SWAP Transitions and Routing Objective
 
@@ -73,9 +73,9 @@ $$
 
 where:
 
-- $(s)$ is the initial configuration.
-- $(t)$ is the target configuration.
-- $\Omega(s,t)$ is the set of all valid sequences of legal SWAP operations that transform $(s)$ into $(t)$.
+- $s$ is the initial configuration.
+- $t$ is the target configuration.
+- $\Omega(s,t)$ is the set of all valid sequences of legal SWAP operations that transform $s$ into $t$.
 - $|\mathcal{P}|$ is the number of SWAP operations in a sequence $\mathcal{P}$.
 
 Each SWAP operation has unit cost in the current model.
@@ -173,7 +173,7 @@ $$
 
 where:
 
-- $N_{\leq k}(s)$ denotes states reachable from state $(s)$ within at most $(k)$ SWAP operations.
+- $N_{\leq k}(s)$ denotes states reachable from state $s$ within at most $k$ SWAP operations.
 - $D$ is the total token-distance function.
 - $k$ is the bounded search depth.
 
