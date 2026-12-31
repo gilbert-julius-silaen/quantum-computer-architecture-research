@@ -38,8 +38,8 @@ $$
 
 where:
 
-- (V) represents physical qubit locations.
-- (E) represents pairs of locations connected by an allowed SWAP operation.
+- $(V)$ represents physical qubit locations.
+- $(E)$ represents pairs of locations connected by an allowed SWAP operation.
 
 A SWAP operation is permitted only between adjacent vertices.
 
@@ -47,15 +47,15 @@ A SWAP operation is permitted only between adjacent vertices.
 
 A configuration represents the placement of logical qubits across physical locations.
 
-For $$n$$ logical qubits, configurations can be represented using permutations in the symmetric group:
+For $(n)$ logical qubits, configurations can be represented using permutations in the symmetric group:
 
 $$
 \pi \in S_n
 $$
 
-where $$S_n$$ contains all possible permutations of $$n$$ elements.
+where $$S_n$$ contains all possible permutations of $(n)$ elements.
 
-The configuration state space therefore contains $$n!$$ possible arrangements.
+The configuration state space therefore contains $(n!)$ possible arrangements.
 
 ### 3.3 SWAP Transitions
 
@@ -134,7 +134,7 @@ L_{\mathrm{sum}}=
 \right\rceil
 $$
 
-Here, $$p(q)$$ and $$t(q)$$ denote the initial and target physical positions of logical qubit $$(q)$$, respectively.
+Here, $p(q)$ and $t(q)$ denote the initial and target physical positions of logical qubit $(q)$, respectively.
 
 The maximum-distance bound considers the largest individual displacement, while the sum-of-distances bound accounts for the total displacement of all logical qubits.
 
@@ -159,7 +159,7 @@ B_k(s,t)=
 \min_{s'\in N_{\leq k}(s)}D(s',t)
 $$
 
-where $$N_{\leq k}(s)$$ denotes states reachable from state $$(s)$$ within at most $$k$$ SWAP operations, and $$D$$ is the total token-distance function.
+where $$N_{\leq k}(s)$$ denotes states reachable from state $(s)$ within at most $k$ SWAP operations, and $D$ is the total token-distance function.
 
 This function evaluates the best total token-distance achievable within a bounded search depth. It is not an exact estimate of the remaining minimum SWAP cost.
 
