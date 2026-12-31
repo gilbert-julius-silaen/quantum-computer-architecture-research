@@ -291,7 +291,7 @@ quantum-computer-architecture-research/
 │   └── precision_P6_C6.csv
 │
 ├── docs/
-|   ├── README.md
+│   ├── README.md
 │   ├── 01_Research_Methodology.pdf
 │   ├── 02_Experimental_Analysis.pdf
 │   ├── 03_Research_Limitations.pdf
