@@ -306,7 +306,16 @@ The notebooks are organized progressively:
 | 04 | Exact BFS Solver |
 | 05 | Graph-Based Lower Bounds and Heuristic Evaluation |
 
-## 8. Reproducibility
+## 8. Research Documentation
+
+Detailed documentation for this project is available in the `docs/` directory.
+
+- Research Methodology
+- Experimental Analysis
+- Research Limitations
+- Technical Documentation
+
+## 9. Reproducibility
 
 The computational experiments were executed in Google Colab using Python 3.13.18.
 
@@ -323,7 +332,7 @@ Repeated execution of the experimental notebook produced results consistent with
 
 This documents the tested computational environment and execution results. Reproducibility across other Python environments and operating systems has not yet been independently established.
 
-## 9. Limitations
+## 10. Limitations
 
 This project investigates a simplified token-swapping formulation rather than a complete quantum circuit routing framework.
 
@@ -342,7 +351,7 @@ Additionally, several experiments use fixed initial configurations rather than e
 
 Some evaluation metrics are mathematically related because they are derived from the same exact remaining-cost measurements. Consequently, observed correlations between these metrics should be interpreted descriptively rather than as independent evidence of causal relationships.
 
-## 10. Future Research Directions
+## 11. Future Research Directions
 
 Potential extensions include:
 
@@ -353,7 +362,7 @@ Potential extensions include:
 5. Examining the relationship between topology structure and heuristic evaluation quality.
 6. Extending the simplified token-swapping model toward circuit-aware routing constraints.
 
-## 11. Technologies and Tools
+## 12. Technologies and Tools
 
 - Python
 - Jupyter Notebook
@@ -367,7 +376,7 @@ Potential extensions include:
 - Breadth-First Search
 - Combinatorial Optimization
 
-## 12. Project Status
+## 13. Project Status
 
 Status: Core Mathematical and Computational Study Completed
 
