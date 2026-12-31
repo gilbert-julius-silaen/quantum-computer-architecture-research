@@ -274,6 +274,7 @@ The observed relationships between these metrics and candidate-cost heterogeneit
 The repository is organized into five progressively structured research notebooks.
 
 ```text
+
 quantum-computer-architecture-research/
 │
 ├── notebooks/
@@ -283,9 +284,18 @@ quantum-computer-architecture-research/
 │   ├── 04_Exact_BFS_Solver.ipynb
 │   └── 05_Graph_Based_Lower_Bounds.ipynb
 │
+├── results/
+│   ├── README.md
+│   ├── saturation_P5.csv
+│   ├── saturation_P6.csv
+│   ├── saturation_C6.csv
+│   ├── comparison_P6_C6.csv
+│   └── precision_P6_C6.csv
+│
 ├── LICENSE
 ├── README.md
 └── requirements.txt
+
 ```
 
 The notebooks are organized progressively:
