@@ -190,15 +190,18 @@ The analysis examines:
 
 ## 5. Experimental Setup
 
+## 5. Experimental Setup
+
 The experiments investigate small path and cycle hardware topologies:
 
-Topology| Vertices| Edges
-P4| 4| 3
-C4| 4| 4
-P5| 5| 4
-C5| 5| 5
-P6| 6| 5
-C6| 6| 6
+| Topology | Vertices | Edges |
+|:---------|---------:|------:|
+| P4       | 4        | 3     |
+| C4       | 4        | 4     |
+| P5       | 5        | 4     |
+| C5       | 5        | 5     |
+| P6       | 6        | 5     |
+| C6       | 6        | 6     |
 
 Exact BFS is used for the small routing instances, while bounded-distance evaluation is tested across multiple search depths.
 
@@ -265,10 +268,12 @@ Precision and recall provide complementary information about candidate selection
 
 The observed relationships between these metrics and candidate-cost heterogeneity are interpreted descriptively because some metrics share underlying exact-cost measurements.
 
+
 ## 7. Repository Structure
 
 The repository is organized into five progressively structured research notebooks.
 
+```text
 quantum-computer-architecture-research/
 │
 ├── notebooks/
@@ -281,15 +286,17 @@ quantum-computer-architecture-research/
 ├── LICENSE
 ├── README.md
 └── requirements.txt
+```
 
 The notebooks are organized progressively:
 
-Notebook| Main Topic
-01| Permutations and Symmetric Group
-02| Graph Theory
-03| State-Space Graph
-04| Exact BFS Solver
-05| Graph-Based Lower Bounds and Heuristic Evaluation
+| Notebook | Main Topic |
+|:---------|:-----------|
+| 01 | Permutations and Symmetric Group |
+| 02 | Graph Theory |
+| 03 | State-Space Graph |
+| 04 | Exact BFS Solver |
+| 05 | Graph-Based Lower Bounds and Heuristic Evaluation |
 
 ## 8. Reproducibility
 
