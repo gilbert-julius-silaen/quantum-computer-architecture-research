@@ -43,7 +43,7 @@ where:
 
 A SWAP operation is permitted only between adjacent vertices.
 
-3.2 Qubit Configurations and Permutations
+### 3.2 Qubit Configurations and Permutations
 
 A configuration represents the placement of logical qubits across physical locations.
 
@@ -187,8 +187,6 @@ The analysis examines:
 - Score saturation.
 - Candidate-cost heterogeneity.
 - Differences across hardware topologies.
-
-## 5. Experimental Setup
 
 ## 5. Experimental Setup
 
