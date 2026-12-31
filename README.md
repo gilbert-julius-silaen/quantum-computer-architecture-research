@@ -14,7 +14,7 @@ Rather than modeling a complete quantum circuit compiler, this project focuses o
 
 ## 2. Research Question
 
-Main Research Question
+### Main Research Question
 
 How informative are graph-based lower bounds for evaluating the optimality gap of heuristic quantum qubit-routing algorithms on small instances?
 
@@ -38,12 +38,12 @@ $$
 
 where:
 
-- $(V)$ represents physical qubit locations.
-- $(E)$ represents pairs of locations connected by an allowed SWAP operation.
+- $V$ represents physical qubit locations.
+- $E$ represents pairs of locations connected by an allowed SWAP operation.
 
 A SWAP operation is permitted only between adjacent vertices.
 
-### 3.2 Qubit Configurations and Permutations
+3.2 Qubit Configurations and Permutations
 
 A configuration represents the placement of logical qubits across physical locations.
 
@@ -57,19 +57,28 @@ where $$S_n$$ contains all possible permutations of $(n)$ elements.
 
 The configuration state space therefore contains $(n!)$ possible arrangements.
 
-### 3.3 SWAP Transitions
+### 3.3 SWAP Transitions and Routing Objective
 
 A legal SWAP exchanges the logical qubits occupying two adjacent physical locations.
 
 Each legal SWAP corresponds to a transition between two configuration states.
 
-The routing objective is to find a sequence of legal SWAP operations that transforms an initial configuration into a target configuration while minimizing the number of operations:
+The routing objective is to find a sequence of legal SWAP operations that transforms an initial configuration $(s)$ into a target configuration $(t)$, while minimizing the number of operations:
 
 $$
-C^*=\min_{\mathcal{P}}|\mathcal{P}|
+C^*(s,t)=
+\min_{\mathcal{P}\in\Omega(s,t)}
+|\mathcal{P}|
 $$
 
-where $$\mathcal{P}$$ is a valid sequence of SWAP operations.
+where:
+
+- $(s)$ is the initial configuration.
+- $(t)$ is the target configuration.
+- $\Omega(s,t)$ is the set of all valid sequences of legal SWAP operations that transform $(s)$ into $(t)$.
+- $|\mathcal{P}|$ is the number of SWAP operations in a sequence $\mathcal{P}$.
+
+Each SWAP operation has unit cost in the current model.
 
 ## 4. Methodology
 
@@ -118,14 +127,14 @@ These exact solutions serve as reference values for evaluating heuristic algorit
 
 Two graph-based lower bounds are investigated.
 
-The maximum-distance lower bound:
+Maximum-distance lower bound:
 
 $$
 L_{\max}=
 \max_q d_G(p(q),t(q))
 $$
 
-The sum-of-distances lower bound:
+Sum-of-distances lower bound:
 
 $$
 L_{\mathrm{sum}}=
@@ -134,11 +143,13 @@ L_{\mathrm{sum}}=
 \right\rceil
 $$
 
-Here, $p(q)$ and $t(q)$ denote the initial and target physical positions of logical qubit $(q)$, respectively.
+Here, $p(q)$ and $t(q)$ denote the initial and target physical positions of logical qubit $(q)$, respectively, and $d_G$ denotes the shortest-path distance in the hardware graph.
 
 The maximum-distance bound considers the largest individual displacement, while the sum-of-distances bound accounts for the total displacement of all logical qubits.
 
-Their effectiveness is evaluated by comparing them with exact BFS routing costs.
+The sum-of-distances expression is motivated by the fact that one SWAP can move at most two logical qubits by one graph edge each. Therefore, the total token-distance can decrease by at most two in a single operation.
+
+The effectiveness of both bounds is evaluated by comparing them with exact BFS routing costs.
 
 ### 4.6 Heuristic Routing Algorithms
 
@@ -156,10 +167,15 @@ The study also investigates a bounded-distance evaluation function:
 
 $$
 B_k(s,t)=
-\min_{s'\in N_{\leq k}(s)}D(s',t)
+\min_{s'\in N_{\leq k}(s)}
+D(s',t)
 $$
 
-where $$N_{\leq k}(s)$$ denotes states reachable from state $(s)$ within at most $k$ SWAP operations, and $D$ is the total token-distance function.
+where:
+
+- $N_{\leq k}(s)$ denotes states reachable from state $(s)$ within at most $(k)$ SWAP operations.
+- $D$ is the total token-distance function.
+- $k$ is the bounded search depth.
 
 This function evaluates the best total token-distance achievable within a bounded search depth. It is not an exact estimate of the remaining minimum SWAP cost.
 
@@ -176,14 +192,13 @@ The analysis examines:
 
 The experiments investigate small path and cycle hardware topologies:
 
-| Topology | Vertices | Edges |
-|:---------|---------:|------:|
-|P4       |4     |3      |
-|C4       |4     |4      |
-|P5       |5     |4      |
-|C5       |5     |5      |
-|P6       |6     |5      |
-|C6       |6     |6      |
+Topology| Vertices| Edges
+P4| 4| 3
+C4| 4| 4
+P5| 5| 4
+C5| 5| 5
+P6| 6| 5
+C6| 6| 6
 
 Exact BFS is used for the small routing instances, while bounded-distance evaluation is tested across multiple search depths.
 
@@ -209,12 +224,10 @@ These results demonstrate that allowing non-increasing distance transitions can 
 
 The two-step lookahead heuristic achieved the following results:
 
-| Topology | Successful Instances | Optimal Instances |
-|:---------|---------------------:|------------------:|
-| P4       | 24/24                | 24/24             |
-| P5       | 120/120              | 118/120           |
-| C5       | 120/120              | 120/120           |
-
+Topology| Successful Instances| Optimal Instances
+P4| 24/24| 24/24
+P5| 120/120| 118/120
+C5| 120/120| 120/120
 
 These results demonstrate that bounded lookahead can improve routing decisions in the evaluated instances.
 
@@ -256,31 +269,46 @@ The observed relationships between these metrics and candidate-cost heterogeneit
 
 The repository is organized into five progressively structured research notebooks.
 
-```text
 quantum-computer-architecture-research/
 │
-├── README.md
+├── notebooks/
+│   ├── 01_Permutations_and_Symmetric_Group.ipynb
+│   ├── 02_Graph_Theory.ipynb
+│   ├── 03_State_Space_Graph.ipynb
+│   ├── 04_Exact_BFS_Solver.ipynb
+│   └── 05_Graph_Based_Lower_Bounds.ipynb
 │
-└── notebooks/
-    ├── 01_permutations_and_symmetric_group.ipynb
-    ├── 02_graph_theory.ipynb
-    ├── 03_state_space_graph.ipynb
-    ├── 04_exact_bfs_solver.ipynb
-    └── 05_graph_based_lower_bounds.ipynb
-```
+├── LICENSE
+├── README.md
+└── requirements.txt
 
 The notebooks are organized progressively:
 
-| Notebook | Main Topic |
-|:---------|:-----------|
-| 01 | Permutations and Symmetric Group |
-| 02 | Graph Theory |
-| 03 | State-Space Graph |
-| 04 | Exact BFS Solver |
-| 05 | Graph-Based Lower Bounds and Heuristic Evaluation |
+Notebook| Main Topic
+01| Permutations and Symmetric Group
+02| Graph Theory
+03| State-Space Graph
+04| Exact BFS Solver
+05| Graph-Based Lower Bounds and Heuristic Evaluation
 
+## 8. Reproducibility
 
-## 8. Limitations
+The computational experiments were executed in Google Colab using Python 3.13.18.
+
+The tested dependency versions are specified in "requirements.txt":
+
+- NetworkX 3.7
+- Pandas 2.2.3
+- Matplotlib 3.10.0
+- SciPy 1.16.3
+
+All five research notebooks were executed from beginning to end in the tested Google Colab environment without runtime errors.
+
+Repeated execution of the experimental notebook produced results consistent with the previously obtained outputs.
+
+This documents the tested computational environment and execution results. Reproducibility across other Python environments and operating systems has not yet been independently established.
+
+## 9. Limitations
 
 This project investigates a simplified token-swapping formulation rather than a complete quantum circuit routing framework.
 
@@ -299,7 +327,7 @@ Additionally, several experiments use fixed initial configurations rather than e
 
 Some evaluation metrics are mathematically related because they are derived from the same exact remaining-cost measurements. Consequently, observed correlations between these metrics should be interpreted descriptively rather than as independent evidence of causal relationships.
 
-## 9. Future Research Directions
+## 10. Future Research Directions
 
 Potential extensions include:
 
@@ -310,17 +338,21 @@ Potential extensions include:
 5. Examining the relationship between topology structure and heuristic evaluation quality.
 6. Extending the simplified token-swapping model toward circuit-aware routing constraints.
 
-## 10. Technologies and Tools
+## 11. Technologies and Tools
 
 - Python
 - Jupyter Notebook
 - Google Colab
+- NetworkX
+- Pandas
+- Matplotlib
+- SciPy
 - Graph Theory
 - Permutation Groups
 - Breadth-First Search
 - Combinatorial Optimization
 
-## 11. Project Status
+## 12. Project Status
 
 Status: Core Mathematical and Computational Study Completed
 
