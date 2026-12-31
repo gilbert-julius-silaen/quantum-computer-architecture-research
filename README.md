@@ -272,7 +272,6 @@ The observed relationships between these metrics and candidate-cost heterogeneit
 The repository is organized into five progressively structured research notebooks.
 
 ```text
-
 quantum-computer-architecture-research/
 │
 ├── notebooks/
@@ -290,10 +289,15 @@ quantum-computer-architecture-research/
 │   ├── comparison_P6_C6.csv
 │   └── precision_P6_C6.csv
 │
+├── docs/
+│   ├── 01_Research_Methodology.pdf
+│   ├── 02_Experimental_Analysis.pdf
+│   ├── 03_Research_Limitations.pdf
+│   └── 04_Technical_Documentation.pdf
+│
 ├── LICENSE
 ├── README.md
 └── requirements.txt
-
 ```
 
 The notebooks are organized progressively:
