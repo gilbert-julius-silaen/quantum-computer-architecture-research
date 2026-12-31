@@ -225,10 +225,11 @@ These results demonstrate that allowing non-increasing distance transitions can 
 
 The two-step lookahead heuristic achieved the following results:
 
-Topology| Successful Instances| Optimal Instances
-P4| 24/24| 24/24
-P5| 120/120| 118/120
-C5| 120/120| 120/120
+| Topology | Successful Instances | Optimal Instances |
+|:---------|---------------------:|------------------:|
+| P4       | 24/24                | 24/24             |
+| P5       | 120/120              | 118/120           |
+| C5       | 120/120              | 120/120           |
 
 These results demonstrate that bounded lookahead can improve routing decisions in the evaluated instances.
 
@@ -314,10 +315,10 @@ The notebooks are organized progressively:
 
 Detailed documentation for this project is available in the `docs/` directory.
 
-- Research Methodology
-- Experimental Analysis
-- Research Limitations
-- Technical Documentation
+- [Research Methodology](docs/01_Research_Methodology.pdf)
+- [Experimental Analysis](docs/02_Experimental_Analysis.pdf)
+- [Research Limitations](docs/03_Research_Limitations.pdf)
+- [Technical Documentation](docs/04_Technical_Documentation.pdf)
 
 ## 9. Reproducibility
 
