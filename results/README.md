@@ -32,3 +32,42 @@ Contains candidate-selection precision data for the P6 and C6 hardware topologie
 These files contain computational outputs from the evaluated experimental configurations. Their interpretation should be considered together with the methodology, definitions, and limitations documented in the corresponding research notebook and the main repository README.
 
 The CSV files are provided to support inspection of the experimental data and improve transparency of the computational study.
+
+## Data Fields
+
+### Saturation Datasets
+
+The files `saturation_P5.csv`, `saturation_P6.csv`, and `saturation_C6.csv` share the following columns:
+
+- `target`: Target permutation evaluated.
+- `depth`: Bounded search depth.
+- `selected_count`: Number of candidate moves selected by the bounded-distance score.
+- `optimal_count`: Number of candidate moves with minimum exact remaining routing cost.
+- `false_positives`: Number of selected candidate moves that are not optimal.
+- `score_zero`: Indicates whether the best bounded-distance score is zero.
+- `score_degenerate`: Indicates whether multiple candidate moves share the best score.
+- `cost_heterogeneous`: Indicates whether selected candidates have different exact remaining routing costs.
+
+### Comparison Dataset
+
+`comparison_P6_C6.csv` contains aggregated results by topology and search depth:
+
+- `depth`: Bounded search depth.
+- `cases`: Number of evaluated target configurations.
+- `zero_score_rate`: Proportion of cases with a zero best score.
+- `degenerate_rate`: Proportion of cases with multiple selected candidates.
+- `heterogeneous_rate`: Proportion of cases with heterogeneous selected candidate costs.
+- `avg_selected`: Average number of selected candidates.
+- `avg_false_positives`: Average number of false-positive candidates.
+- `topology`: Hardware topology identifier.
+
+### Precision Dataset
+
+`precision_P6_C6.csv` contains:
+
+- `depth`: Bounded search depth.
+- `avg_false_positive_rate`: Average false-positive rate across evaluated cases.
+- `avg_precision`: Average candidate-selection precision.
+- `topology`: Hardware topology identifier.
+
+All aggregated metrics are calculated from the corresponding target-level experimental datasets.
